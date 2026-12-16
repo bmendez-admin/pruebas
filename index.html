@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#E98BA9">
+  <meta name="description" content="Tienes una carta esperándote.">
+  <meta property="og:title" content="Una carta para ti">
+  <meta property="og:description" content="Ábrela cuando tengas un momento tranquilo.">
+  <title>Una carta para ti</title>
+  <link rel="icon" href="img/sello.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@500;600&family=Italianno&family=La+Belle+Aurore&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-etapa="sobre">
+  <div class="ambiente" aria-hidden="true">
+    <canvas class="ambiente__luces" id="luces"></canvas>
+    <div class="jardin" id="jardin"></div>
+    <div class="ambiente__penumbra" id="penumbra"></div>
+  </div>
+
+  <button class="musica" id="boton-musica" type="button" aria-pressed="false" aria-label="Reproducir música" hidden>
+    <span></span><span></span><span></span><span></span>
+  </button>
+
+  <main>
+    <section class="escena" data-escena="sobre" aria-labelledby="titulo-sobre">
+      <h1 class="titulo" id="titulo-sobre" tabindex="-1">Tengo algo para ti</h1>
+      <div class="sobre" id="sobre">
+        <img class="sobre__capa" src="img/sobre-fondo.webp" alt="" width="1200" height="800">
+        <div class="sobre__hoja" id="sobre-hoja"><span></span><span></span><span></span><span></span></div>
+        <img class="sobre__capa sobre__frente" src="img/sobre-frente.webp" alt="" width="1200" height="800">
+        <div class="sobre__solapa" id="solapa">
+          <img src="img/solapa.webp" alt="" width="1200" height="536">
+          <img class="sobre__forro" src="img/solapa-dentro.webp" alt="" width="1200" height="536">
+        </div>
+        <p class="sobre__nombre" id="sobre-nombre" data-texto="apodo"></p>
+        <button class="sello" id="sello" type="button" aria-label="Romper el sello y abrir la carta">
+          <img class="sello__mitad sello__mitad--izquierda" src="img/sello.webp" alt="" width="560" height="560">
+          <img class="sello__mitad sello__mitad--derecha" src="img/sello.webp" alt="" width="560" height="560">
+          <span class="sello__brillo"></span>
+        </button>
+      </div>
+      <p class="indicacion" id="indicacion-sobre">Toca el sello para abrirla</p>
+    </section>
+
+    <section class="escena escena--carta" data-escena="carta" aria-labelledby="carta-saludo" hidden>
+      <article class="papel" id="papel">
+        <img class="papel__flor" src="img/tulipan-1.webp" alt="" width="460" height="1100">
+        <img class="papel__flor papel__flor--dos" src="img/tulipan-2.webp" alt="" width="460" height="1100">
+        <h2 class="papel__saludo" id="carta-saludo" tabindex="-1" data-texto="saludo"></h2>
+        <div class="papel__cuerpo" id="carta-cuerpo"></div>
+      </article>
+      <button class="boton" id="ir-recuerdos" type="button">Ver nuestros recuerdos</button>
+    </section>
+
+    <section class="escena" data-escena="recuerdos" aria-labelledby="titulo-recuerdos" hidden>
+      <h2 class="titulo" id="titulo-recuerdos" tabindex="-1">Nuestros recuerdos</h2>
+      <div class="mazo" id="mazo"></div>
+      <p class="indicacion" id="contador" aria-live="polite"></p>
+      <button class="boton" id="siguiente-foto" type="button">Siguiente foto</button>
+    </section>
+
+    <section class="escena" data-escena="pastel" aria-labelledby="titulo-pastel" hidden>
+      <h2 class="titulo" id="titulo-pastel" tabindex="-1">Pide un deseo</h2>
+      <div class="pastel" id="pastel">
+        <div class="pastel__halo" id="halo"></div>
+        <img class="pastel__imagen" id="pastel-imagen" src="img/pastel.webp" alt="Pastel rosa de dos pisos decorado con tulipanes" width="1100" height="1150">
+        <div id="velas"></div>
+      </div>
+      <p class="indicacion" id="indicacion-pastel" aria-live="polite">Toca cada llama para apagarla</p>
+    </section>
+
+    <section class="escena escena--final" data-escena="final" aria-labelledby="titulo-final" hidden>
+      <h2 class="titulo titulo--final" id="titulo-final" tabindex="-1" data-texto="tituloFinal"></h2>
+      <img class="ramo" id="ramo" src="img/ramo.webp" alt="Ramo de tulipanes rosas, blancos y durazno con un moño" width="1100" height="1300">
+      <p class="dedicatoria" id="dedicatoria" data-texto="mensajeFinal"></p>
+      <button class="boton boton--claro" id="releer" type="button">Leer la carta otra vez</button>
+    </section>
+  </main>
+
+  <canvas class="celebracion" id="celebracion" aria-hidden="true"></canvas>
+</body>
+</html>
