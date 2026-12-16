@@ -26,12 +26,13 @@ const CONTENIDO = {
   mensajeFinal: 'Que se cumpla todo lo que pediste. Te amo.',
   cancion: 'musica/cancion.mp3',
   volumen: 0.6,
-  segundosPorPalabra: 0.16
+  segundosPorPalabra: 0.16,
+  animacionesSiempre: true
 };
 
 const POSICION_VELAS = [[37.05, 14.56], [43.42, 13.14], [50, 15.35], [56.58, 13.14], [62.95, 14.56]];
 const PETALOS = ['img/petalo-1.webp', 'img/petalo-2.webp', 'img/petalo-3.webp'];
-const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sinMovimiento = !CONTENIDO.animacionesSiempre && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const porId = (id) => document.getElementById(id);
 const aleatorio = (minimo, maximo) => minimo + Math.random() * (maximo - minimo);
 const elegir = (lista) => lista[Math.floor(Math.random() * lista.length)];
@@ -495,6 +496,7 @@ const carta = (() => {
   const cuerpo = porId('carta-cuerpo');
   let lineaDeTiempo = null;
   let seguirTexto = true;
+  let leida = false;
 
   function crearParrafo(texto, clase) {
     const parrafo = crearElemento('p', clase);
@@ -541,7 +543,8 @@ const carta = (() => {
 
   function presentar() {
     irAEtapa('carta');
-    lineaDeTiempo = gsap.timeline()
+    seguirTexto = true;
+    lineaDeTiempo = gsap.timeline({ onComplete: () => { leida = true; } })
       .from('#papel', { opacity: 0, y: 150, rotationX: -28, scale: 0.86, duration: 1.2, ease: 'power3.out', clearProps: 'transform' })
       .from('.papel__flor', { opacity: 0, x: 130, y: 70, rotation: '+=34', duration: 1.1, stagger: 0.16, ease: 'power3.out' }, 0.7)
       .from('#carta-saludo', { opacity: 0, filter: 'blur(8px)', duration: 0.9 }, 1.1)
@@ -551,6 +554,7 @@ const carta = (() => {
   }
 
   function completar() {
+    if (!leida) return;
     seguirTexto = false;
     if (lineaDeTiempo) lineaDeTiempo.timeScale(40);
   }
