@@ -15,12 +15,12 @@ const CONTENIDO = {
     firma: 'Tu esposo, tu compañero y tu mejor amigo.'
   },
   recuerdos: [
-    { foto: 'fotos/foto1.jpg', frase: 'Tú y yo' },
-    { foto: 'fotos/foto2.jpg', frase: 'Esa sonrisa' },
-    { foto: 'fotos/foto3.jpg', frase: 'Un día bonito' },
-    { foto: 'fotos/foto4.jpg', frase: 'Siempre juntos' },
-    { foto: 'fotos/foto5.jpg', frase: 'Mi favorita' },
-    { foto: 'fotos/foto6.jpg', frase: 'Y los que faltan' }
+    { foto: 'fotos/foto1.jpeg', frase: 'Tú y yo' },
+    { foto: 'fotos/foto2.jpeg', frase: 'Esa sonrisa' },
+    { foto: 'fotos/foto3.jpeg', frase: 'La mejor navidad' },
+    { foto: 'fotos/foto4.jpeg', frase: 'Siempre juntos' },
+    { foto: 'fotos/foto5.jpeg', frase: 'Mi favorita' },
+    { foto: 'fotos/foto6.jpeg', frase: 'Y los que faltan' }
   ],
   tituloFinal: 'Feliz cumpleaños, Corazón',
   mensajeFinal: 'Que se cumpla todo lo que pediste. Te amo.',
